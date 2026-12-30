@@ -17,9 +17,9 @@ CS1231S Discrete Structures
     - Relations
     - Functions
     - Mathematical Induction
-    - Trees
+    - Graph Theory
 
-    My notes for Cardinality, Combinatorics, Probability and Graph Theory assume knowledge of everything up to and including Mathematical Induction.
+    My notes for Cardinality, Combinatorics and Probability Theory assume knowledge of everything up to and including Mathematical Induction.
     
 Below is an overview of the course, followed by some advice for students taking the course.
 
