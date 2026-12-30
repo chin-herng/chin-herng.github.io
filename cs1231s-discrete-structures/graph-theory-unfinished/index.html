@@ -1,0 +1,550 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" />
+
+    <!-- Generated with Sphinx 7.1.2 and Furo 2023.09.10 -->
+        <title>Graph Theory - Chin Herng</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=135e06be" />
+    <link rel="stylesheet" type="text/css" href="../../_static/design-style.1e8bd061cd6da7fc9cf755528e8ffc24.min.css?v=0a3b3ea7" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=36a5483c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/card-grid.css?v=9aabcc79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/center-table.css?v=ac081ad8" />
+    <link rel="stylesheet" type="text/css" href="../../_static/contact-list.css?v=86a06382" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">Chin Herng</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  
+  <span class="sidebar-brand-text">Chin Herng</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../about_me.html">About Me</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../teaching.html">Teaching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../blogs/index.html">Blogs</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../index.html">CS1231S Discrete Structures</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of CS1231S Discrete Structures</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../propositional-logic/index.html">Propositional Logic</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cardinality/index.html">Cardinality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../combinatorics/index.html">Combinatorics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../probability-theory/index.html">Probability Theory</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../contact.html">Contact</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="graph-theory">
+<h1>Graph Theory<a class="headerlink" href="#graph-theory" title="Permalink to this heading">#</a></h1>
+<p>Graphs in the context of discrete mathematics do not mean plots of functions. Instead, they are the mathematical modelling of networks, i.e. dots connected together with curves (often straight lines). Such structures are ubiquitous in computer science, as for example it can model a network of routers, a social network of friendships, a dependency network between tasks, a map consising of cities and roads, and so on and so forth. A large portion of computer science works on data in the form of graphs, manipulating them into useful outputs.</p>
+<p>As much as graphs can be easily visualized by drawings, aligining to the usual expectations of CS1231S, it will be the most rewarding to reason as rigorously and precisely as possible when studying graph theory. We remind the readers once again that we shall try our best not to infer results just because “we can see it”. Every step of the proof should be justified with an existing definition or theorem.</p>
+<p>This page serves as an introduction to graph theory by providing all the definitions of the basic terminologies in the field. Do note that graph-theoretic terminologies vary from texts to texts, and some definitions are commonly stated in more than one equivalent way.</p>
+<section id="undirected-graph">
+<h2>Undirected Graph<a class="headerlink" href="#undirected-graph" title="Permalink to this heading">#</a></h2>
+<div class="admonition-definition-undirected-graph admonition">
+<p class="admonition-title">Definition: Undirected Graph</p>
+<p>An undirected graph <span class="math notranslate nohighlight">\(G\)</span> is defined to be a pair <span class="math notranslate nohighlight">\((V, E)\)</span> where <span class="math notranslate nohighlight">\(V\)</span> is a finite nonempty set known as the vertex (plural vertices) set of <span class="math notranslate nohighlight">\(G\)</span>, and <span class="math notranslate nohighlight">\(E\)</span> is a finite multi-subset of the set of <span class="math notranslate nohighlight">\(1\)</span>- and <span class="math notranslate nohighlight">\(2\)</span>-combinations of <span class="math notranslate nohighlight">\(V\)</span> known as the edge set of <span class="math notranslate nohighlight">\(G\)</span>.</p>
+<p>For any vertices <span class="math notranslate nohighlight">\(u, v\in V\)</span>, if <span class="math notranslate nohighlight">\(e = \{u, v\}\)</span>, we say that <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> are endpoints of <span class="math notranslate nohighlight">\(e\)</span>, and <span class="math notranslate nohighlight">\(e\)</span> is said to connect <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span>.</p>
+</div>
+<p>For example, let <span class="math notranslate nohighlight">\(G = (V, E)\)</span> be an undirected graph, where</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}V &amp;:= \{v_1, v_2, v_3, v_4, v_5, v_6, v_7\} \\
+E &amp;:= \{e_1, e_2, e_3, e_4, e_5, e_6\} \\
+e_1 &amp;:= \{v_1, v_4\} \\
+e_2 := e_3 &amp;:= \{v_2, v_3\}, \{v_2, v_3\} \\
+e_4 &amp;:= \{v_3, v_4\} \\
+e_5 &amp;:= \{v_4\} \\
+e_6 &amp;:= \{v_6, v_7\}\end{split}\]</div>
+</div>
+<p>When one draws an undirected graph to visualize it, one typically draws dots connected together with curves. Every dot represents a vertex, and there is a curve connecting two dots <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> each time <span class="math notranslate nohighlight">\(\{u, v\}\)</span> appears to be an edge. As such, the following is one possible drawing of <span class="math notranslate nohighlight">\(G\)</span> as defined above, replicated from CS1231S slides.</p>
+<figure class="align-default">
+<img alt="../../_images/undirected.png" src="../../_images/undirected.png" style="width: 300px;" />
+</figure>
+<p>In the drawing above, you will also find dots and curves labelled by the vertices and edges they are representing, respectively. Moreover, three new terminologies are introduced as follows. In an undirected graph, edges appearing more than once are known as parallel edges. A loop is an edge with exactly one endpoint. An isolated vertex is a vertex that is not an endpoint of any edge.</p>
+<p>It is important to realize that drawing an undirected graph is not the same as defining it. While drawing often helps with visualization, to define an undirected graph, one only has to specify the vertex and edge sets. Moreover, in graph theory, one cares about adjacency more than geometry. As such, it does not matter on a drawing the precise location of the dots, the length of the curves etc. It only matters which dot is adjacent to which other dots via the curves. The same graph can be drawn in infinitely many ways.</p>
+<p>To slightly simplify notations, for any vertices <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> we may write <span class="math notranslate nohighlight">\(uv\)</span> or <span class="math notranslate nohighlight">\(vu\)</span> instead of <span class="math notranslate nohighlight">\(\{u, v\}\)</span>. We may also use <span class="math notranslate nohighlight">\(V(G)\)</span> and <span class="math notranslate nohighlight">\(E(G)\)</span> to denote the vertex and edge set of <span class="math notranslate nohighlight">\(G\)</span>, respectively.</p>
+<div class="admonition-definition-adjacency-and-incidence admonition">
+<p class="admonition-title">Definition: Adjacency and Incidence</p>
+<p>In an undirected graph <span class="math notranslate nohighlight">\(G\)</span>, we make the following definitions.</p>
+<ul class="simple">
+<li><p>Two vertices <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> are said to be adjacent if and only if <span class="math notranslate nohighlight">\(uv\in E(G)\)</span>.</p></li>
+<li><p>Two edges <span class="math notranslate nohighlight">\(e\)</span> and <span class="math notranslate nohighlight">\(f\)</span> are said to be adjacent if and only if <span class="math notranslate nohighlight">\(e\cap f\neq\emptyset\)</span>.</p></li>
+<li><p>An edge <span class="math notranslate nohighlight">\(e\)</span> is said to be incident on a vertex <span class="math notranslate nohighlight">\(v\)</span>, if and only if <span class="math notranslate nohighlight">\(v\in e\)</span>.</p></li>
+</ul>
+</div>
+<p>In the example undirected graph above, note that <span class="math notranslate nohighlight">\(e_1\)</span>, <span class="math notranslate nohighlight">\(e_4\)</span> and <span class="math notranslate nohighlight">\(e_5\)</span> are incident on <span class="math notranslate nohighlight">\(v_4\)</span>. The vertices <span class="math notranslate nohighlight">\(v_1\)</span>, <span class="math notranslate nohighlight">\(v_3\)</span> and <span class="math notranslate nohighlight">\(v_4\)</span> are adjacent to <span class="math notranslate nohighlight">\(v_4\)</span>. The edges <span class="math notranslate nohighlight">\(e_3\)</span> and <span class="math notranslate nohighlight">\(e_4\)</span> are adjacent to <span class="math notranslate nohighlight">\(e_2\)</span>.</p>
+<p>Unless specified otherwise, whenever we speak of an undirected graph, we will also always assume that it is simple.</p>
+<div class="admonition-definition-simple-undirected-graph admonition">
+<p class="admonition-title">Definition: Simple Undirected Graph</p>
+<p>An undirected graph <span class="math notranslate nohighlight">\(G = (V, E)\)</span> is simple if and only if it does not have any parallel edges or loop. In other words, the edge set <span class="math notranslate nohighlight">\(E\)</span> is not a multiset and does not contain singletons. For any vertices <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span>, the edge <span class="math notranslate nohighlight">\(uv\)</span> appears at most once in <span class="math notranslate nohighlight">\(E\)</span>.</p>
+<p>Denoting <span class="math notranslate nohighlight">\(\binom{S}{2}\)</span> as the set of all <span class="math notranslate nohighlight">\(2\)</span>-combinations of a set <span class="math notranslate nohighlight">\(S\)</span>, we can also say that <span class="math notranslate nohighlight">\(E\subseteq\binom{V}{2}\)</span>.</p>
+</div>
+<p>Based on this definition, the example undirected graph above is non-simple.</p>
+<section id="special-undirected-graphs">
+<h3>Special Undirected Graphs<a class="headerlink" href="#special-undirected-graphs" title="Permalink to this heading">#</a></h3>
+<div class="admonition-definition-complete-graph admonition">
+<p class="admonition-title">Definition: Complete Graph</p>
+<p>A complete graph on <span class="math notranslate nohighlight">\(n\)</span> vertices, which we will denote <span class="math notranslate nohighlight">\(K_n\)</span>, is an undirected graph of the form <span class="math notranslate nohighlight">\((V, \binom{V}{2})\)</span> where <span class="math notranslate nohighlight">\(| V | = n\)</span>. In other words, any vertices <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> with <span class="math notranslate nohighlight">\(u\neq v\)</span> are adjacent in <span class="math notranslate nohighlight">\(K_n\)</span>.</p>
+</div>
+<p>Intuitively, in complete graphs, every possible edge that could appear (among simple undirected graphs) appears. For example, figure below is a drawing of <span class="math notranslate nohighlight">\(K_7\)</span>, with the dots labelled by the vertices they are representing.</p>
+<figure class="align-default">
+<img alt="../../_images/complete.png" src="../../_images/complete.png" style="width: 300px;" />
+</figure>
+<div class="admonition-definition-bipartite-graph admonition">
+<p class="admonition-title">Definition: Bipartite Graph</p>
+<p>A bipartite graph is an undirected graph <span class="math notranslate nohighlight">\(G = (V, E)\)</span> where there exists a partition <span class="math notranslate nohighlight">\(\{L, R\}\)</span> of <span class="math notranslate nohighlight">\(V\)</span> such that every edge has one endpoint in <span class="math notranslate nohighlight">\(L\)</span> and another in <span class="math notranslate nohighlight">\(R\)</span>, i.e.</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[E\subseteq\{uv : u\in L\wedge v\in R\}\]</div>
+</div>
+<p>Such a partition is known as a bipartition of <span class="math notranslate nohighlight">\(G\)</span>, the sets <span class="math notranslate nohighlight">\(L\)</span> and <span class="math notranslate nohighlight">\(R\)</span> are known as partite sets of <span class="math notranslate nohighlight">\(G\)</span>, and we may also abuse notation by writing <span class="math notranslate nohighlight">\(V := L\sqcup R\)</span>.</p>
+</div>
+<p>Intuitively, bipartite graphs are graphs whose vertices can be split into two teams such that there are no “friendly fire”, i.e. no edge connects two vertices from the same team.</p>
+<figure class="align-default">
+<img alt="../../_images/bipartite.png" src="../../_images/bipartite.png" style="width: 300px;" />
+</figure>
+<p>The letters <span class="math notranslate nohighlight">\(L\)</span> and <span class="math notranslate nohighlight">\(R\)</span> stand for left and right, respectively. Indeed, as shown in the figure above, a common way to draw a bipartite graph is to draw the two sets of a bipartition in opposite sides.</p>
+<div class="admonition-definition-complete-bipartite-graph admonition">
+<p class="admonition-title">Definition: Complete Bipartite Graph</p>
+<p>A complete bipartite graph with <span class="math notranslate nohighlight">\(m\)</span> vertices in one partite set and <span class="math notranslate nohighlight">\(n\)</span> vertices in the other, which we will denote as <span class="math notranslate nohighlight">\(K_{m, n}\)</span>, is a bipartite graph of the form <span class="math notranslate nohighlight">\((L\sqcup R, E)\)</span> where <span class="math notranslate nohighlight">\(| L | = m\)</span> and <span class="math notranslate nohighlight">\(| R | = n\)</span> such that</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[E := \{uv : u\in L\wedge v\in R\}\]</div>
+</div>
+<p>In other words, any vertex <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> with <span class="math notranslate nohighlight">\(u\in L\)</span> and <span class="math notranslate nohighlight">\(v\in R\)</span> are adjacent in <span class="math notranslate nohighlight">\(K_{m, n}\)</span>.</p>
+</div>
+<p>Intuitively, complete bipartite graphs are “the complete graphs for bipartite graphs”. Every edge that could possibly appear (among bipartite graphs with <span class="math notranslate nohighlight">\(m\)</span> vertices in one partite set and <span class="math notranslate nohighlight">\(n\)</span> vertices in the other) appears. Figure below is a drawing of <span class="math notranslate nohighlight">\(K_{3, 3}\)</span>.</p>
+<figure class="align-default">
+<img alt="../../_images/complete_bipartite.png" src="../../_images/complete_bipartite.png" style="width: 300px;" />
+</figure>
+</section>
+<section id="neighborhood-and-degree">
+<h3>Neighborhood and Degree<a class="headerlink" href="#neighborhood-and-degree" title="Permalink to this heading">#</a></h3>
+<div class="admonition-definition-neighborhood-and-degree admonition">
+<p class="admonition-title">Definition: Neighborhood and Degree</p>
+<p>Let <span class="math notranslate nohighlight">\(G = (V, E)\)</span> be an (simple) undirected graph. The neighborhood of a vertex <span class="math notranslate nohighlight">\(v\in V\)</span> is defined as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[N_G (v) := \{u\in V : uv\in E\}\]</div>
+</div>
+<p>The degree <span class="math notranslate nohighlight">\(d_G (v)\)</span> of a vertex <span class="math notranslate nohighlight">\(v\in V\)</span> is defined as the number of edges incident to <span class="math notranslate nohighlight">\(v\)</span>. Equivalently, we have</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[d_G (v) := | N_G (v) |\]</div>
+</div>
+<p>If <span class="math notranslate nohighlight">\(G\)</span> is non-simple, we dictate that every self-loop <span class="math notranslate nohighlight">\(vv\)</span> contributes <span class="math notranslate nohighlight">\(2\)</span> to <span class="math notranslate nohighlight">\(d_G (v)\)</span>.</p>
+<p>The total degree of <span class="math notranslate nohighlight">\(G\)</span> is defined to be <span class="math notranslate nohighlight">\(\sum_{v\in V} d_G (v)\)</span>.</p>
+<p>When the underlying undirected graph is clear from context, we may instead write <span class="math notranslate nohighlight">\(N(v)\)</span> and <span class="math notranslate nohighlight">\(d(v)\)</span>.</p>
+</div>
+<p>Suppose that we have <span class="math notranslate nohighlight">\(n\)</span> people in a room and we observe that every person shakes hands with some (possibly zero) other people in the room. After the handshaking session, ask every person individually for the number of handshakings they have performed. The sum of the <span class="math notranslate nohighlight">\(n\)</span> numbers obtained this way is always twice the number of handshakes we have observed, illustrating the handshaking lemma as we will state below.</p>
+<div class="admonition-theorem-handshaking-lemma admonition">
+<p class="admonition-title">Theorem: Handshaking Lemma</p>
+<p>The total degree of any undirected graph <span class="math notranslate nohighlight">\(G\)</span> is exactly <span class="math notranslate nohighlight">\(2\cdot | E(G) | \)</span>.</p>
+</div>
+<p>This can be proven via a contribution-to-sum argument, which is a form of combinatorial argument. Consider the problem of counting the number of edge-vertex incidencies in an undirected graph. The definition of the total degree serves as one way of solving the counting problem via grouping the incidencies based on which vertex is involved in the incidence, followed by an application of the addition principle.</p>
+<p>Another way to solve the same counting problem is to instead group the incidencies based on which edge is involved in the incidence. Now, we see that every edge is involved in exactly two incidences. It then follows that <span class="math notranslate nohighlight">\(2\cdot | E(G) | \)</span> precisely the number of edge-vertex incidencies, finishing the proof.</p>
+<figure class="align-default">
+<img alt="../../_images/handshaking.png" src="../../_images/handshaking.png" style="width: 150px;" />
+</figure>
+<p>Figure above replicated from <a class="reference external" href="https://www.youtube.com/watch?v=ktVQrErFws8">a video by Zach’s Math Zone</a> illustrates a drawing of an undirected graph in which every vertex is labelled with its degree. We can verify that the handshaking lemma holds by noting that there are <span class="math notranslate nohighlight">\(5\)</span> edges, and indeed the total degree is <span class="math notranslate nohighlight">\(1 + 2 + 3 + 3 + 1 = 10\)</span>.</p>
+<p>One immediate corollary from the handshaking lemma is that the total degree of any undirected graph is even. In the figure above, indeed <span class="math notranslate nohighlight">\(10\)</span> is even.</p>
+<p>Another not-so-obvious corollary is that in any undirected graph <span class="math notranslate nohighlight">\(G = (V, E)\)</span>, there will always be an even number of vertices with an odd degree. Indeed, the total degree can be written As</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\sum_{v\in V} d(v) = \sum_{v\in V : d(v)\text{ is odd}} d(v) + \sum_{v\in V : d(v)\text{ is even}} d(v)\]</div>
+</div>
+<p>The second term of the right hand side is even, since it is a sum of even addends. By the handshaking lemma, we know that the left hand side is even. It then follows that the first term of the right hand side is even. For a sum of odd addends to be even, there must be an even number of odd addends, i.e. an even number of odd-degree vertices.</p>
+</section>
+<section id="subgraph">
+<h3>Subgraph<a class="headerlink" href="#subgraph" title="Permalink to this heading">#</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>As of AY25/26 S1, the CS1231S syllabus only covers subgraphs. I find it incomplete to leave out the notion of induced subgraphs and hence they are included here.</p>
+</div>
+<p>Just like sets have subsets, one can define a natural notion of hierarchy between graphs.</p>
+<div class="admonition-definition-subgraph admonition">
+<p class="admonition-title">Definition: Subgraph</p>
+<p>An undirected graph <span class="math notranslate nohighlight">\(G = (V, E)\)</span> contains an undirected graph <span class="math notranslate nohighlight">\(H = (V', E')\)</span> as a subgraph, denoted <span class="math notranslate nohighlight">\(H\subseteq G\)</span>, if and only if we have <span class="math notranslate nohighlight">\(V'\subseteq V\)</span> and <span class="math notranslate nohighlight">\(E'\subseteq E\cap\binom{V'}{2}\)</span>. We also say that <span class="math notranslate nohighlight">\(H\)</span> is a subgraph of <span class="math notranslate nohighlight">\(G\)</span>.</p>
+<p>If <span class="math notranslate nohighlight">\(H\neq G\)</span>, then <span class="math notranslate nohighlight">\(H\)</span> is known as a proper subgraph of <span class="math notranslate nohighlight">\(G\)</span>, denoted <span class="math notranslate nohighlight">\(H\subset G\)</span>.</p>
+</div>
+<p>For example, any <span class="math notranslate nohighlight">\(3\)</span>-vertex undirected graph is a (proper) subgraph of <span class="math notranslate nohighlight">\(K_3\)</span> (on the same <span class="math notranslate nohighlight">\(3\)</span> vertices).</p>
+<div class="admonition-definition-induced-subgraph admonition">
+<p class="admonition-title">Definition: Induced Subgraph</p>
+<p>The induced subgraph <span class="math notranslate nohighlight">\(G[S]\)</span> of an undirected graph <span class="math notranslate nohighlight">\(G = (V, E)\)</span> with respect to some vertex set <span class="math notranslate nohighlight">\(S\subseteq V\)</span> is the undirected graph <span class="math notranslate nohighlight">\(H = (V', E')\)</span> with <span class="math notranslate nohighlight">\(V' := S\)</span> and <span class="math notranslate nohighlight">\(E' := \{uv\in E(G) : u, v\in S\}\)</span>.</p>
+</div>
+<p>It follows as a corollary that for any undirected graph <span class="math notranslate nohighlight">\(G\)</span> and any <span class="math notranslate nohighlight">\(S\subseteq V(G)\)</span>, we have <span class="math notranslate nohighlight">\(G[S]\subseteq G\)</span>. In other words, every induced subgraph is a subgraph, thus justifying its name. However, the converse is not true, as illustrated by the figure below. In fact, any <span class="math notranslate nohighlight">\(3\)</span>-vertex graph with <span class="math notranslate nohighlight">\(2\)</span> edges is a subgraph, but not an induced subgraph, of <span class="math notranslate nohighlight">\(K_3\)</span> (on the same <span class="math notranslate nohighlight">\(3\)</span> vertices), for if it were to be an induced subgraph, since it has <span class="math notranslate nohighlight">\(3\)</span> vertices, it must be with respect to <span class="math notranslate nohighlight">\(V(K_3)\)</span>, which would imply that it has <span class="math notranslate nohighlight">\(3\)</span> edges.</p>
+<figure class="align-default">
+<img alt="../../_images/subgraph.png" src="../../_images/subgraph.png" style="width: 600px;" />
+</figure>
+<p>In contrast, the complete graph <span class="math notranslate nohighlight">\(K_2\)</span> with vertex set <span class="math notranslate nohighlight">\(\{1, 2\}\)</span> is both a subgraph and an induced subgraph of <span class="math notranslate nohighlight">\(K_3\)</span> with vertex set <span class="math notranslate nohighlight">\(\{1, 2, 3\}\)</span>. In particular, we have <span class="math notranslate nohighlight">\(K_2 = K_3[\{1, 2\}]\)</span>.</p>
+<p>A useful viewpoint is that subgraphs of <span class="math notranslate nohighlight">\(G\)</span> are obtained by deleting from <span class="math notranslate nohighlight">\(G\)</span> a set of vertices (as well as all edges incident to them) followed by a set of possibly zero edges. On the other hand, induced subgraphs are obtained by only deleting from <span class="math notranslate nohighlight">\(G\)</span> a set of vertices.</p>
+</section>
+<section id="connectedness">
+<h3>Connectedness<a class="headerlink" href="#connectedness" title="Permalink to this heading">#</a></h3>
+<div class="admonition-definition-walk admonition">
+<p class="admonition-title">Definition: Walk</p>
+<p>Let <span class="math notranslate nohighlight">\(G = (V, E)\)</span> be an undirected graph, and <span class="math notranslate nohighlight">\(u, v\in V\)</span>. A walk between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span> is a finite alternating sequence of vertices and edges <span class="math notranslate nohighlight">\((v_0, e_1, v_1, v_2, e_2, \cdots, v_{n - 1}, e_n, v_n)\)</span> where for every <span class="math notranslate nohighlight">\(i &gt; 0\)</span> we have <span class="math notranslate nohighlight">\(v_i\in V\)</span> and <span class="math notranslate nohighlight">\(e_i = v_{i - 1}v_i\in E\)</span>. Moreover, we have <span class="math notranslate nohighlight">\(v_0 = u\)</span> and <span class="math notranslate nohighlight">\(v_n = v\)</span>. The length of a walk is the number of edges in the walk, i.e. <span class="math notranslate nohighlight">\(n\)</span>. To simplify notations, we may instead write <span class="math notranslate nohighlight">\(v_0v_1\cdots v_n\)</span> to denote the same walk.</p>
+<p>The trivial walk on <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span> is the walk <span class="math notranslate nohighlight">\((v)\)</span> between <span class="math notranslate nohighlight">\(v\)</span> and itself in <span class="math notranslate nohighlight">\(G\)</span>.</p>
+</div>
+<div class="admonition-definition-trail admonition">
+<p class="admonition-title">Definition: Trail</p>
+<p>Let <span class="math notranslate nohighlight">\(G = (V, E)\)</span> be an undirected graph, and <span class="math notranslate nohighlight">\(u, v\in V\)</span>. A trail between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span> is a walk between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span> such that no edge appears more than once.</p>
+</div>
+<div class="admonition-definition-path admonition">
+<p class="admonition-title">Definition: Path</p>
+<p>Let <span class="math notranslate nohighlight">\(G = (V, E)\)</span> be an undirected graph, and <span class="math notranslate nohighlight">\(u, v\in V\)</span>. A path between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span> is a walk between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span> such that no vertex appears more than once.</p>
+</div>
+<p>Observe as a corollary that if <span class="math notranslate nohighlight">\(P\)</span> is a path between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span>, then necessarily <span class="math notranslate nohighlight">\(P\)</span> is also a trail between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span>, i.e. every path is a trail. This can be proven by contraposition, by noting that every time an edge appears in a walk, both endpoints of the edge also appears in the walk. However, the converse is not true, i.e. intuitively it is possible to revisit a vertex without reusing any edge.</p>
+<div class="admonition-lemma-walk-exists-if-and-only-if-path-exists admonition">
+<p class="admonition-title">Lemma: Walk Exists If and Only If Path Exists</p>
+<p>Let <span class="math notranslate nohighlight">\(G = (V, E)\)</span> be an undirected graph, and <span class="math notranslate nohighlight">\(u, v\in V\)</span>. There exists a walk between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span> if and only if there exists a path between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span>.</p>
+</div>
+<p>One direction is easy to see: If there exists a path between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span>, then indeed that path is, by definition, a walk. On the other hand, if there exists a walk between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span>, as shown in the figure below, we can perform a “shortcutting” trick on the walk to eventually derive a path.</p>
+<figure class="align-default">
+<img alt="../../_images/shortcutting.png" src="../../_images/shortcutting.png" style="width: 600px;" />
+</figure>
+<p>On the left, the walk <span class="math notranslate nohighlight">\(uawbcwdv\)</span> is depicted. Since <span class="math notranslate nohighlight">\(w\)</span> appears more than once in the walk, we can intuitively avoid the detour upon reaching <span class="math notranslate nohighlight">\(w\)</span> for the first time, and hence derive the path <span class="math notranslate nohighlight">\(uawdv\)</span> as depicted on the right.</p>
+<p>More generally, whenever <span class="math notranslate nohighlight">\(v_i\)</span> and <span class="math notranslate nohighlight">\(v_j\)</span> in the walk are equal, we can replace everything in the walk between <span class="math notranslate nohighlight">\(v_i\)</span> and <span class="math notranslate nohighlight">\(v_j\)</span> with simply <span class="math notranslate nohighlight">\(v_i\)</span>. Applying this recursively ensures that no vertex appears more than once, allowing us to derive a path from a walk. We leave it as an exercise for the readers to make this argument precise using induction.</p>
+<div class="admonition-definition-connectedness admonition">
+<p class="admonition-title">Definition: Connectedness</p>
+<p>Let <span class="math notranslate nohighlight">\(G = (V, E)\)</span> be an undirected graph, and <span class="math notranslate nohighlight">\(u, v\in V\)</span>. We say that <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> are connected in <span class="math notranslate nohighlight">\(G\)</span> if and only if there exists a path between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span>, or equivalently, there exists a walk between <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> in <span class="math notranslate nohighlight">\(G\)</span>.</p>
+<p>We say that <span class="math notranslate nohighlight">\(G\)</span> is connected if and only if any two vertices are connected in <span class="math notranslate nohighlight">\(G\)</span>. If there exists <span class="math notranslate nohighlight">\(u, v\in V\)</span> such that <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> are not connected in <span class="math notranslate nohighlight">\(G\)</span>, then <span class="math notranslate nohighlight">\(G\)</span> is said to be disconnected.</p>
+</div>
+<div class="admonition-definition-connected-component admonition">
+<p class="admonition-title">Definition: Connected Component</p>
+<p>An undirected graph <span class="math notranslate nohighlight">\(H\)</span> is a connected component of an undirected graph <span class="math notranslate nohighlight">\(G\)</span> if and only if the following are satisfied.</p>
+<ul class="simple">
+<li><p>We have <span class="math notranslate nohighlight">\(H\subseteq G\)</span>.</p></li>
+<li><p>The undirected graph <span class="math notranslate nohighlight">\(H\)</span> is connected.</p></li>
+<li><p>For every <span class="math notranslate nohighlight">\(H'\)</span> such that <span class="math notranslate nohighlight">\(H\subset H'\)</span>, the undirected graph <span class="math notranslate nohighlight">\(H'\)</span> is disconnected.</p></li>
+</ul>
+</div>
+</section>
+<section id="cyclicity">
+<h3>Cyclicity<a class="headerlink" href="#cyclicity" title="Permalink to this heading">#</a></h3>
+<p>Here is where the terminologies get funny, but unfortunately they are conventional, so we are kind of stuck with them for now.</p>
+<div class="admonition-definition-closed-walk admonition">
+<p class="admonition-title">Definition: Closed Walk</p>
+<p>A closed walk in <span class="math notranslate nohighlight">\(G\)</span> is a walk between some vertex and itself in <span class="math notranslate nohighlight">\(G\)</span>.</p>
+</div>
+<div class="admonition-definition-circuit-cycle admonition">
+<p class="admonition-title">Definition: Circuit / Cycle</p>
+<p>A circuit, or a cycle, in <span class="math notranslate nohighlight">\(G\)</span> is a closed walk in <span class="math notranslate nohighlight">\(G\)</span> of length at least <span class="math notranslate nohighlight">\(3\)</span> such that no edge appears more than once.</p>
+</div>
+</section>
+</section>
+<section id="directed-graph">
+<h2>Directed Graph<a class="headerlink" href="#directed-graph" title="Permalink to this heading">#</a></h2>
+<p>One of the main differences between undirected and directed graphs lies on how an edge is symbolically represented. To take directions into account, one uses ordered pairs rather than sets.</p>
+<div class="admonition-definition-directed-graph admonition">
+<p class="admonition-title">Definition: Directed Graph</p>
+<p>A directed graph, otherwise known as a digraph, <span class="math notranslate nohighlight">\(G\)</span>, is defined to be a pair <span class="math notranslate nohighlight">\((V, E)\)</span> where <span class="math notranslate nohighlight">\(V\)</span> is a finite nonempty set known as the vertex set of <span class="math notranslate nohighlight">\(G\)</span>, and <span class="math notranslate nohighlight">\(E\)</span> is a finite multi-subset of <span class="math notranslate nohighlight">\(V\times V\)</span> known as the edge set of <span class="math notranslate nohighlight">\(G\)</span>.</p>
+<p>For any vertices <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span>, if <span class="math notranslate nohighlight">\(e = (u, v)\)</span>, we say that <span class="math notranslate nohighlight">\(e\)</span> is an edge (outgoing) from <span class="math notranslate nohighlight">\(u\)</span> (and incoming) to <span class="math notranslate nohighlight">\(v\)</span>.</p>
+</div>
+<p>For example, let <span class="math notranslate nohighlight">\(G = (V, E)\)</span> be a directed graph, where</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}V &amp;:= \{0, 1, 2, 3, 4\} \\
+E &amp;:= \{(0, 2), (0, 3), (1, 0), (2, 1), (3, 4), (4, 0)\}\end{split}\]</div>
+</div>
+<p>Just like undirected graphs, one draws directed graphs using dots and curves. The only difference is that the curves have arrowheads indicating edge directions. The following is one possible drawing of <span class="math notranslate nohighlight">\(G\)</span>, taken from <a class="reference external" href="https://www.geeksforgeeks.org/dsa/what-is-directed-graph-directed-graph-meaning/">GeeksforGeeks</a>.</p>
+<figure class="align-default">
+<img alt="../../_images/digraph.png" src="../../_images/digraph.png" style="width: 300px;" />
+</figure>
+<p>This time, every dot became a circle labelled by the vertex it is representing, and there is no labelling on the edges.</p>
+<p>For any vertices <span class="math notranslate nohighlight">\(u\)</span> and <span class="math notranslate nohighlight">\(v\)</span> we may write <span class="math notranslate nohighlight">\(u\rightarrow v\)</span> instead of <span class="math notranslate nohighlight">\((u, v)\)</span>. Moreover, just like undirected graphs, we may also use <span class="math notranslate nohighlight">\(V(G)\)</span> and <span class="math notranslate nohighlight">\(E(G)\)</span> to denote the vertex and edge set of <span class="math notranslate nohighlight">\(G\)</span>, respectively.</p>
+<section id="id1">
+<h3>Neighborhood and Degree<a class="headerlink" href="#id1" title="Permalink to this heading">#</a></h3>
+<p>Intuitively, in contrast to undirected graphs, every vertex now has edges coming “in” and “out” of it. We therefore need to distinguish between two types of neighbors of and incidencies to a vertex as follows.</p>
+<div class="admonition-definition-neighborhood-and-degree admonition">
+<p class="admonition-title">Definition: Neighborhood and Degree</p>
+<p>Let <span class="math notranslate nohighlight">\(G = (V, E)\)</span> be a digraph. The in- and out-neighborhood of a vertex <span class="math notranslate nohighlight">\(v\in V\)</span> are defined respectively as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}N_G^- (v) &amp;:= \{u\in V : u\rightarrow v\in E\} \\
+N_G^+ (v) &amp;:= \{u\in V : v\rightarrow u\in E\}\end{split}\]</div>
+</div>
+<p>The in- and out-degree of a vertex <span class="math notranslate nohighlight">\(v\in V\)</span>, denoted <span class="math notranslate nohighlight">\(d_G^- (v)\)</span> and <span class="math notranslate nohighlight">\(d_G^+ (v)\)</span>, are defined as the number of edges incoming to and outgoing from <span class="math notranslate nohighlight">\(v\)</span>, respectively. Equivalently, we have</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}d_G^- (v) &amp;:= | N_G^- (v) | \\
+d_G^+ (v) &amp;:= | N_G^+ (v) |\end{split}\]</div>
+</div>
+<p>When the underlying digraph is clear from context, we may instead write <span class="math notranslate nohighlight">\(N(v)\)</span> and <span class="math notranslate nohighlight">\(d(v)\)</span>.</p>
+</div>
+<p>The following corresponds to the handshaking lemma for undirected graphs.</p>
+<div class="admonition-theorem-handshaking-lemma-for-digraphs admonition">
+<p class="admonition-title">Theorem: Handshaking Lemma for Digraphs</p>
+<p>For any digraph <span class="math notranslate nohighlight">\(G = (V, E)\)</span> we have</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\sum_{v\in V} d^- (v) = \sum_{v\in V} d^+ (v) = | E |\]</div>
+</div>
+</div>
+<p>Similar to the handshaking lemma for undirected graphs, this can be proven by considering the problem of counting the number of edges in <span class="math notranslate nohighlight">\(G\)</span>, and attempt to solve it in two different ways, i.e. by grouping the edges based on the vertex the edge is incoming to, and by grouping the edges based on the vertex the edge is outgoing from.</p>
+</section>
+<section id="id2">
+<h3>Subgraph<a class="headerlink" href="#id2" title="Permalink to this heading">#</a></h3>
+<p>The notion of subgraphs and induced subgraphs for digraphs is essentially identical to that for undirected graphs. We include the definitions below for completeness.</p>
+<div class="admonition-definition-subgraph admonition">
+<p class="admonition-title">Definition: Subgraph</p>
+<p>A subgraph of a digraph <span class="math notranslate nohighlight">\(G = (V, E)\)</span> is a digraph <span class="math notranslate nohighlight">\(H = (V', E')\)</span> such that <span class="math notranslate nohighlight">\(V'\subseteq V\)</span> and <span class="math notranslate nohighlight">\(E'\subseteq E\cap (V'\times V')\)</span>. Notationally, we may write <span class="math notranslate nohighlight">\(H\subseteq G\)</span> and also say that <span class="math notranslate nohighlight">\(G\)</span> contains <span class="math notranslate nohighlight">\(H\)</span> as a subgraph.</p>
+</div>
+<div class="admonition-definition-induced-subgraph admonition">
+<p class="admonition-title">Definition: Induced Subgraph</p>
+<p>The induced subgraph <span class="math notranslate nohighlight">\(G[S]\)</span> of a digraph <span class="math notranslate nohighlight">\(G = (V, E)\)</span> with respect to some vertex set <span class="math notranslate nohighlight">\(S\subseteq V\)</span> is the digraph <span class="math notranslate nohighlight">\(H = (V', E')\)</span> with <span class="math notranslate nohighlight">\(V' := S\)</span> and <span class="math notranslate nohighlight">\(E' := \{u\rightarrow v\in E(G) : u, v\in S\}\)</span>.</p>
+</div>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Chin Herng
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link fa-solid fa-envelope fa-2x" href="mailto:chinherng@u.nus.edu" aria-label="Email"></a>
+              <a class="muted-link fa-brands fa-solid fa-linkedin fa-2x" href="https://linkedin.com/in/chong-chin-herng" aria-label="LinkedIn"></a>
+              <a class="muted-link fa-brands fa-solid fa-github fa-2x" href="https://github.com/chin-herng" aria-label="GitHub"></a>
+              <a class="muted-link fa-brands fa-solid fa-instagram fa-2x" href="https://instagram.com/chongahzong" aria-label="Instagram"></a>
+              
+            </div>
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Graph Theory</a><ul>
+<li><a class="reference internal" href="#undirected-graph">Undirected Graph</a><ul>
+<li><a class="reference internal" href="#special-undirected-graphs">Special Undirected Graphs</a></li>
+<li><a class="reference internal" href="#neighborhood-and-degree">Neighborhood and Degree</a></li>
+<li><a class="reference internal" href="#subgraph">Subgraph</a></li>
+<li><a class="reference internal" href="#connectedness">Connectedness</a></li>
+<li><a class="reference internal" href="#cyclicity">Cyclicity</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#directed-graph">Directed Graph</a><ul>
+<li><a class="reference internal" href="#id1">Neighborhood and Degree</a></li>
+<li><a class="reference internal" href="#id2">Subgraph</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js?v=b3ba4146"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=4825356b"></script>
+    <script src="../../_static/scripts/furo.js?v=32e29ea5"></script>
+    <script src="../../_static/design-tabs.js?v=36754332"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>
