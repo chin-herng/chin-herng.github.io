@@ -5,6 +5,21 @@ Most of the contents here should be more subjective than technical. Reach out to
 
 Not a single word I write is AI-generated. As such, if you find typos, let me know.
 
+Latest
+______
+
+My latest blog will be pinned in this section.
+
+.. raw:: html
+
+  <div class="card-grid">
+    <a href="entering-2027/index.html" class="card">
+      <h3>Entering 2027</h3>
+      <p>PhD lore dump, and opinions on AI in mathematics</p>
+      <span class="card-date">Published on January 1, 2027</span>
+    </a>
+  </div>
+
 Course Reviews
 ______________
 
@@ -71,6 +86,11 @@ _____________
 .. raw:: html
 
   <div class="card-grid">
+    <a href="entering-2027/index.html" class="card">
+      <h3>Entering 2027</h3>
+      <p>PhD lore dump, and opinions on AI in mathematics</p>
+      <span class="card-date">Published on January 1, 2027</span>
+    </a>
     <a href="the-bridge-between-secondary-school-and-university-level-education/index.html" class="card">
       <h3>The Bridge Between Secondary School and University-Level Education</h3>
       <p>Exploring the relationships between exams and learning.</p>
